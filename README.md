@@ -38,9 +38,49 @@ README.md
 ### ▶️ How to Run the Frontend
 
 1. Open a terminal and navigate to the React folder:
+cd React--Flask/React
 
+2. Install dependencies:
+npm install
+
+3. Start the development server:
+npm run dev
+
+4. The app will run at:
+http://localhost:5173
+
+--
 
 ---
+
+## 🐍 Backend (Flask)
+
+### 📍 Location
+/Flask
+
+### ▶️ How to Run the Backend
+
+1. Navigate to the backend folder:
+cd Flask
+
+2. Create and activate a virtual environment:
+
+**macOS/Linux**
+python -m venv venv
+source venv/bin/activate
+
+**Windows**
+python -m venv venv
+venv\Scripts\activate
+
+3. Install dependencies:
+pip install -r requirements.txt
+
+4. Start the Flask server:
+python app.py
+
+5. The backend runs at:
+http://127.0.0.1:5000 (127.0.0.1 in Bing)
 
 ## 🔧 API Endpoints
 
@@ -78,6 +118,7 @@ Accepts JSON data from React and returns a personalized response.
 The backend includes a `requirements.txt` that lists all Python dependencies.  
 Generate it with:
 
+pip freeze > requirements.txt
 
 ---
 
@@ -91,4 +132,28 @@ It shows how to:
 - Connect them together  
 - Handle JSON requests and responses  
 
+Frontend → sends request → Flask → returns JSON → React displays it
 
+
+---
+
+## 📬 Future Improvements
+
+- Add a database (SQLite or PostgreSQL)
+- Add user authentication
+- Deploy frontend + backend to the cloud
+- Add more API routes
+
+
+---
+
+# 🎉 README Complete!
+
+If you want, I can also generate:
+
+- A **professional GitHub description**  
+- A **project banner**  
+- A **step‑by‑step setup guide**  
+- A **video‑style walkthrough script**  
+
+Just tell me what you want next.
