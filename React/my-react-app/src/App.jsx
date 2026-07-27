@@ -1,55 +1,94 @@
 import { useState, useEffect } from "react";
+import { supabase } from "./supabase";   // your supabase.js file
+import PotluckList from "./components/PotluckList";
+import PotluckForm from "./components/PotluckForm";
 
 function App() {
-  const [message, setMessage] = useState("");
-  const [name, setName] = useState("");
-  const [response, setResponse] = useState("");
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
+  // Check if user is logged in
   useEffect(() => {
-    fetch("http://127.0.0.1:5000/api/message")
-      .then(res => res.json())
-      .then(data => setMessage(data.message));
+    async function getUser() {
+      const { data } = await supabase.auth.getUser();
+      setUser(data.user);
+      setLoading(false);
+    }
+    getUser();
   }, []);
 
-  const handleSubmit = (e) => {
+  // Signup
+  async function handleSignup(e) {
     e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
 
-    fetch("http://127.0.0.1:5000/api/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name })
-    })
-      .then(res => res.json())
-      .then(data => setResponse(data.response));
-  };
+    const { data, error } = await supabase.auth.signUp({ email, password });
+    if (error) console.log(error);
+    else setUser(data.user);
+  }
 
+  // Login
+  async function handleLogin(e) {
+    e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (error) console.log(error);
+    else setUser(data.user);
+  }
+
+  // Logout
+  async function handleLogout() {
+    await supabase.auth.signOut();
+    setUser(null);
+  }
+
+  if (loading) return <p>Loading...</p>;
+
+  // If NOT logged in → show auth forms
+  if (!user) {
+    return (
+      <div style={{ padding: "20px" }}>
+        <h1>Potluck Planner</h1>
+
+        <h2>Login</h2>
+        <form onSubmit={handleLogin}>
+          <input name="email" type="email" placeholder="Email" />
+          <input name="password" type="password" placeholder="Password" />
+          <button type="submit">Login</button>
+        </form>
+
+        <h2>Signup</h2>
+        <form onSubmit={handleSignup}>
+          <input name="email" type="email" placeholder="Email" />
+          <input name="password" type="password" placeholder="Password" />
+          <button type="submit">Signup</button>
+        </form>
+      </div>
+    );
+  }
+
+  // If logged in → show potluck CRUD flow
   return (
     <div style={{ padding: "20px" }}>
-      <h1>React + Flask Demo</h1>
+      <h1>Welcome to the Potluck Planner</h1>
+      <button onClick={handleLogout}>Logout</button>
 
-      <h2>Message from Flask:</h2>
-      <p>{message}</p>
+      <h2>Create a Potluck</h2>
+      <PotluckForm user={user} />
 
-      <h2>Submit Your Name</h2>
-      <form onSubmit={handleSubmit}>
-        <input 
-          type="text"
-          placeholder="Enter your name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <button type="submit">Send</button>
-      </form>
-
-      {response && (
-        <>
-          <h3>Flask Response:</h3>
-          <p>{response}</p>
-        </>
-      )}
+      <h2>Your Potlucks</h2>
+      <PotluckList user={user} />
     </div>
   );
 }
 
 export default App;
+
 

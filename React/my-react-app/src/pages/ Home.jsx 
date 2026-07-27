@@ -1,0 +1,25 @@
+import PotluckForm from "../components/PotluckForm";
+import PotluckList from "../components/PotluckList";
+import { supabase } from "../supabase";
+
+function Home({ user }) {
+  async function logout() {
+    await supabase.auth.signOut();
+    window.location.reload();
+  }
+
+  return (
+    <div>
+      <h1>Welcome {user.email}</h1>
+      <button onClick={logout}>Logout</button>
+
+      <h2>Create Potluck</h2>
+      <PotluckForm user={user} />
+
+      <h2>Your Potlucks</h2>
+      <PotluckList user={user} />
+    </div>
+  );
+}
+
+export default Home;

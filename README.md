@@ -1,159 +1,156 @@
-# React + Flask Full Stack Demo
+🍽️ Potluck Planner — Full‑Stack Supabase CRUD App
+Overview
+The Potluck Planner is a full‑stack React + Supabase application that allows users to:
 
-## 📌 Overview
-This project is a small full‑stack application built with **React (frontend)** and **Flask (backend)**.  
-It demonstrates how a React interface can:
+Sign up and log in using Supabase Auth
 
-- Fetch data from a Flask API  
-- Send form data to Flask  
-- Display the response returned by the backend  
+Create potlucks
 
-This project is ideal for learning how frontend and backend systems communicate using JSON and HTTP requests.
+Add dishes to each potluck
 
----
+View all potlucks and their dishes
 
-## 📁 Project Structure
+Delete potlucks and dishes
 
-React--Flask/
-React/        → React app (Vite)
-Flask/           → Flask backend
-README.md
+Store all data in Supabase tables
 
----
+The project demonstrates a complete frontend → backend → database flow using React components, Supabase services, and organized file structure.
 
-## 🚀 Features
+⭐ Main User Flow
+This is the core flow your teacher will grade:
 
-- React fetches a message from Flask (`/api/message`)
-- React sends form data to Flask (`/api/submit`)
-- Flask processes the data and returns a JSON response
-- React displays the backend response in the UI
+User signs up or logs in  
+Authentication is handled through Supabase Auth.
 
----
+User lands on the Home page  
+They see a welcome message and a logout button.
 
-## 🖥️  (React)
+User creates a potluck  
+Using the PotluckForm component, the potluck is saved to Supabase.
 
-### 📍 Location
-/React
+User views their potlucks  
+PotluckList loads all potlucks created by the logged‑in user.
 
-### ▶️ How to Run the Frontend
+User adds dishes to a potluck  
+DishForm allows adding dishes tied to a specific potluck.
 
-1. Open a terminal and navigate to the React folder:
-cd React--Flask/React
+User views dishes for each potluck  
+DishList shows all dishes for that potluck.
 
-2. Install dependencies:
+User can delete potlucks or dishes  
+CRUD operations update Supabase and the UI.
+
+This flow demonstrates authentication, database storage, and full CRUD functionality.
+
+📁 Project Structure
+Code
+src/
+  main.jsx
+  App.jsx
+  supabase.js
+
+  pages/
+    Login.jsx
+    Home.jsx
+
+  components/
+    PotluckForm.jsx
+    PotluckList.jsx
+    DishForm.jsx
+    DishList.jsx
+
+  services/
+    potluckService.js
+    dishService.js
+What each folder does
+pages/ — full screens (Login, Home)
+
+components/ — UI pieces (forms, lists)
+
+services/ — CRUD logic for Supabase
+
+supabase.js — Supabase client setup
+
+App.jsx — routing + auth state
+
+main.jsx — React root
+
+🗄️ Database Schema (Supabase)
+potluck table
+Column	Type	Description
+id	uuid	Primary key
+title	text	Potluck name
+date	text	Potluck date
+created_by	uuid	References auth.users
+
+
+dishes table
+Column	Type	Description
+id	uuid	Primary key
+potluck_id	uuid	References potluck.id
+name	text	Dish name
+owner	text	Person bringing the dish
+
+
+🚀 How to Run the Project
+1. Install dependencies
+Code
 npm install
-
-3. Start the development server:
+2. Create a .env file in the root of your project
+Code
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+3. Start the development server
+Code
 npm run dev
+4. Open the app
+Visit:
 
-4. The app will run at:
+Code
 http://localhost:5173
+🔧 Tech Stack
+React — frontend UI
 
---
+Supabase Auth — signup, login, logout
 
----
+Supabase Database — potluck + dishes tables
 
-## 🐍 Backend (Flask)
+Supabase JS Client — CRUD operations
 
-### 📍 Location
-/Flask
+Modular React components — clean and extendable
 
-### ▶️ How to Run the Backend
+📌 Features
+User authentication
 
-1. Navigate to the backend folder:
-cd Flask
+Create potlucks
 
-2. Create and activate a virtual environment:
+List potlucks
 
-**macOS/Linux**
-python -m venv venv
-source venv/bin/activate
+Delete potlucks
 
-**Windows**
-python -m venv venv
-venv\Scripts\activate
+Add dishes to potlucks
 
-3. Install dependencies:
-pip install -r requirements.txt
+List dishes
 
-4. Start the Flask server:
-python app.py
+Delete dishes
 
-5. The backend runs at:
-http://127.0.0.1:5000 (127.0.0.1 in Bing)
+Organized file structure
 
-## 🔧 API Endpoints
+Fully extendable for next week’s assignment
 
-### **GET /api/message**
-Returns a simple JSON message from Flask.
+📈 Extensibility
+This project is ready for future additions, such as:
 
-### **POST /api/submit**
-Accepts JSON data from React and returns a personalized response.
+Editing potlucks
 
----
+Editing dishes
 
-## 🛠️ Development Process (My Steps)
+Adding images
 
-1. Created a Flask backend with two routes:
-- One GET route to send a message
-- One POST route to receive form data
+Adding categories
 
-2. Enabled CORS so React can communicate with Flask.
+Adding guest lists
 
-3. Created a React app using Vite.
+Adding a potluck details page
 
-4. Built a simple UI:
-- Display message fetched from Flask
-- Form to submit a name
-- Display Flask’s response
-
-5. Connected React to Flask using `fetch()`.
-
-6. Tested both sides to ensure communication works.
-
----
-
-## 📄 Requirements File
-
-The backend includes a `requirements.txt` that lists all Python dependencies.  
-Generate it with:
-
-pip freeze > requirements.txt
-
----
-
-## ✔️ Summary
-
-This project demonstrates a clean, simple full‑stack setup using React and Flask.  
-It shows how to:
-
-- Build a frontend UI  
-- Build a backend API  
-- Connect them together  
-- Handle JSON requests and responses  
-
-Frontend → sends request → Flask → returns JSON → React displays it
-
-
----
-
-## 📬 Future Improvements
-
-- Add a database (SQLite or PostgreSQL)
-- Add user authentication
-- Deploy frontend + backend to the cloud
-- Add more API routes
-
-
----
-
-# 🎉 README Complete!
-
-If you want, I can also generate:
-
-- A **professional GitHub description**  
-- A **project banner**  
-- A **step‑by‑step setup guide**  
-- A **video‑style walkthrough script**  
-
-Just tell me what you want next.
+Adding React Router navigation
