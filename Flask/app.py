@@ -1,18 +1,46 @@
-from flask import Flask, request, jsonify
+import os
+import json
+from flask import Flask, request, Response
 from flask_cors import CORS
+from supabase import create_client, Client
 
 app = Flask(__name__)
-CORS(app)  # allow React to talk to Flask
+CORS(app)
 
-@app.route("/api/message", methods=["GET"])
-def get_message():
-    return jsonify({"message": "Hello from Flask!"})
+# Supabase client
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 
-@app.route("/api/submit", methods=["POST"])
-def submit_data():
-    data = request.json
-    name = data.get("name", "")
-    return jsonify({"response": f"Nice to meet you, {name}!"})
+supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
+# GET route
+@app.route("/Dishes", methods=["GET"])
+def get_item():
+    response = supabase.table("Dishes").select("*").execute()
+    data = response.data
+
+    return Response(
+        json.dumps(data),
+        mimetype="application/json"
+    )
+
+# POST route
+@app.route("/Dishes", methods=["POST"])
+def create_item():
+    body = request.json
+    name = body.get("name")
+
+    response = supabase.table("Dishes").insert({"name": name}).execute()
+    data = response.data
+
+    return Response(
+        json.dumps(data),
+        mimetype="application/json"
+    )
+
+# RUN
 if __name__ == "__main__":
     app.run(debug=True)
+
+
+
